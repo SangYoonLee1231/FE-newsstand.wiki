@@ -1,1 +1,7 @@
-Welcome to the FE-newsstand wiki!
+### [🔨 프로젝트 설계](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EA%B3%84)
+
+### [📚 학습 일지 (고민과 해결)](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%ED%95%99%EC%8A%B5-%EC%9D%BC%EC%A7%80-(%EA%B3%A0%EB%AF%BC%EA%B3%BC-%ED%95%B4%EA%B2%B0))
+
+### ⚠️ ERROR Note
+
+* [Vite React Router로 개발된 SPA 환경에서 라우팅 문제 해결하기](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-Vite---React-Router%EB%A1%9C-%EA%B0%9C%EB%B0%9C%EB%90%9C-SPA-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-%EB%9D%BC%EC%9A%B0%ED%8C%85-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0%ED%95%98%EA%B8%B0)
