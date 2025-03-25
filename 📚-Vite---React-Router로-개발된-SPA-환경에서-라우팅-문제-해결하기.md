@@ -110,14 +110,140 @@ function devSpaFallback(): PluginOption {
 
 - 따라서 타입스크립트가 RequestHandler 타입(Express)을 Connect.NextHandleFunction으로 인식하지 못해 타입 에러가 발생하는 것이라 한다. (이해가 잘 되진 않음)
 
-- connect-history-api-fallback의 미들웨어를 unknown → NextHandleFunction으로 강제로 캐스팅하면 타입 오류를 해결할 수 있디고 하는데, 그렇게 해봐도 해결이 되지 않았다.
+- 아래 코드와 같이 connect-history-api-fallback의 미들웨어를 unknown → NextHandleFunction으로 강제로 캐스팅하면 타입 오류를 해결할 수 있다고 하는데, 그렇게 해도 문제가 해결이 되지 않았다.
+
+- Vite가 Html 파일을 JS로 해석하려 하는 다른 문제 발생 → vite에 맞춤 설정을 해주니 또 타입 에러 발생 → 악순한의 반복 그리고 점점 복잡해져가는 코드..😨
+ 
+```ts
+// vite.config.ts
+import { defineConfig, PluginOption } from 'vite';
+import react from '@vitejs/plugin-react';
+import history from 'connect-history-api-fallback';
+import type { NextHandleFunction } from 'connect'; // 👈 Connect 미들웨어 타입
+
+export default defineConfig({
+  plugins: [react(), devSpaFallback()],
+});
+
+function devSpaFallback(): PluginOption {
+  return {
+    name: 'single-page-application-fallback',
+    configureServer(server) {
+      server.middlewares.use(
+        history() as unknown as NextHandleFunction // 👈 핵심: 타입 단언
+      );
+    },
+  };
+}
+```
 
 뭔가 잘못된 길로 가고 있는 것 같아 이 방법은 포기하고, 다른 해결책을 찾아보았다.
 
 ---
 
-### **✅ 두 번째 해결 방법: ㅎ**
+### **✅ 다른 해결 방법 모색: HashRouter 적용 → 동작 확인 테스트**
 
-위와 같이 History Fallback을 설정하면:
+- HashRouter는 URL에 #을 붙여서(/#/about) 브라우저의 hash 부분만 바꾸기 때문에 서버는 항상 루트 페이지(/)만 응답하면 된다고 한다.
 
+- 그래서 새로고침해도 에러가 나지 않는다고 한다.
 
+- 그런데, ChatGPT 도움으로 App 테스트 코드를 작성하여 라우팅을 테스트해 보았는데, HashRouter와 BrowserRouter 모두 잘 동작한다. (???)
+
+```ts
+// index.tsx
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider theme={theme}>
+      <ResetStyles />
+      <GlobalStyles />
+      {/* */}
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+      {/* */}
+    </ThemeProvider>
+  </StrictMode>
+);
+
+```
+
+```tsx
+// App.tsx
+import { Routes, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <div style={{ padding: '20px' }}>
+      <h1>Test HashRouter</h1>
+      <nav>
+        <Link to="/">홈</Link> |
+        <Link to="/press-grid">프레스 그리드</Link> |
+        <Link to="/press-list">프레스 리스트</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<div>Home Page</div>} />
+        <Route path="/press-grid" element={<div>PressGridPage</div>} />
+        <Route path="/press-list" element={<div>PressListPage</div>} />
+        <Route path="*" element={<div>Not Found</div>} />
+      </Routes>
+    </div>
+  );
+}
+```
+
+- 그리고 테스트를 진행해보면서 PressListPage 컴포넌트만 정상적으로 동작하지 않고, PressGridPage 컴포넌트는 잘 랜더링 되는 것을 알 수 있었다.
+
+- 뭔가 이상해서 PressListPage 컴포넌트를 확인해보았다. 그랬더니
+
+```tsx
+// PressListPage.tsx
+/** @jsxImportSource @emotion/react */ // Emotion 사용 시 (선택)
+import React, { FC } from "react"; // 리액트 및 타입 정의 import
+import styled from "@emotion/styled"; // styled-components or emotion 사용 시 (선택)
+
+interface MyComponentProps {
+  // 컴포넌트에 필요한 props 타입을 정의
+  title?: string;
+}
+
+const PressList: FC<MyComponentProps> = ({ title }) => {
+  return (
+    <Container>
+      <h1>Press List Page {title}</h1>
+      <PressList /> {/* ?????? */}
+    </Container>
+  );
+};
+
+export default PressList;
+```
+
+```tsx
+// PressList.tsx
+/** @jsxImportSource @emotion/react */ // Emotion 사용 시 (선택)
+import React, { FC } from "react"; // 리액트 및 타입 정의 import
+import styled from "@emotion/styled"; // styled-components or emotion 사용 시 (선택)
+
+interface MyComponentProps {
+  // 컴포넌트에 필요한 props 타입을 정의
+  title?: string;
+}
+
+const PressList: FC<MyComponentProps> = ({ title }) => {
+  return (
+    <Container>
+      <h1>Press List Page {title}</h1>
+      <PressList /> {/* ?????? */}
+    </Container>
+  );
+};
+
+export default PressList;
+```
+
+- PressListPage 컴포넌트의 자식 컴포넌트 PressList에서 자기 컴포넌트를 재귀호출(?)하고 있는 것이 아닌가..
+
+- 이걸 지웠더니 해결되었다. (허무)
+
+<br/>
