@@ -244,6 +244,6 @@ export default PressList;
 
 - PressListPage 컴포넌트의 자식 컴포넌트 PressList에서 자기 컴포넌트를 재귀호출(?)하고 있는 것이 아닌가..
 
-- 이걸 지웠더니 해결되었다. (허무)
+- 이걸 지웠더니 해결되었다. (허무..) 이게 원인이라니
 
 <br/>
