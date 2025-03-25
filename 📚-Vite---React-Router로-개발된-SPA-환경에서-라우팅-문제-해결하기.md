@@ -211,7 +211,7 @@ const PressList: FC<MyComponentProps> = ({ title }) => {
   return (
     <Container>
       <h1>Press List Page {title}</h1>
-      <PressList /> {/* ?????? */}
+      <PressList />
     </Container>
   );
 };
@@ -233,7 +233,7 @@ interface MyComponentProps {
 const PressList: FC<MyComponentProps> = ({ title }) => {
   return (
     <Container>
-      <h1>Press List Page {title}</h1>
+      <h1>Press List {title}</h1>
       <PressList /> {/* ?????? */}
     </Container>
   );
