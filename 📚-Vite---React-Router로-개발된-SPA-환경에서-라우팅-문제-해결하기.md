@@ -102,7 +102,7 @@ function devSpaFallback(): PluginOption {
 
 ---
 
-### **Side Effect (추가 에러 발생)**
+### **🚨 Side Effect (추가 에러 발생)**
 
 - Vite의 **server.middlewares.use(...)**에 connect-history-api-fallback 미들웨어를 사용할 때, 타입 충돌이 발생!
 
@@ -112,11 +112,11 @@ function devSpaFallback(): PluginOption {
 
 - connect-history-api-fallback의 미들웨어를 unknown → NextHandleFunction으로 강제로 캐스팅하면 타입 오류를 해결할 수 있디고 하는데, 그렇게 해봐도 해결이 되지 않았다.
 
-- 뭔가 잘못된 길로 가고 있는 것 같아 그만두고, 다른 해결책을 찾아보았다.
+뭔가 잘못된 길로 가고 있는 것 같아 이 방법은 포기하고, 다른 해결책을 찾아보았다.
 
 ---
 
-### **✅ 두 번째 해결 방법: **
+### **✅ 두 번째 해결 방법: ㅎ**
 
 위와 같이 History Fallback을 설정하면:
 
