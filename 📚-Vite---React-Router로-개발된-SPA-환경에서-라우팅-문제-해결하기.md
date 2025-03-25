@@ -1,7 +1,5 @@
 ## 📚 Vite + React Router로 개발된 SPA 환경에서 라우팅 문제(새로고침 시 응답 지연 또는 404 오류) 해결하기
 
-<br/>
-
 ### **🤔 고민 상황**
 
 **환경**: Vite + React Router를 사용한 SPA
