@@ -30,11 +30,11 @@ export default HeaderTitle;
 
 이 말의 의미는
 
--  Header.tsx에서는 import { HeaderTitle } from "./HeaderTitle"처럼 “이 파일이 HeaderTitle이라는 이름으로 무언가를 named export했다”고 믿고 가져오고 있는데
-- 실제 ./HeaderTitle.tsx 파일은 export default HeaderTitle 식으로 default export만 제공하고 있어서
+-  Header.tsx에서는 `import { HeaderTitle } from "./HeaderTitle"`를 보고 “이 파일이 HeaderTitle이라는 이름으로 무언가를 named export했다”고 믿고 가져오려 하는데
+- 실제 ./HeaderTitle.tsx 파일은 `export default HeaderTitle` 식으로 default export만 제공하고 있어서
 - “그런 이름(HeaderTitle)으로 export된 건 없어”
 
-라고 말하는 것이라 한다.
+라고 말하고 있는 것이라 한다.
 
 즉, 이 에러는 내가 import하는 방식과 export하는 방식이 불일치할 때 생기는 에러이다.
 
