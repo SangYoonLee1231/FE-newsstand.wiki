@@ -118,9 +118,9 @@ import WhateverNameYouWant from './MyComponent';
 
 ---
 
-### **✅ 해결 방법: Default Named 방식으로 통일**
+### **✅ 해결 방법: Default Export 방식으로 통일**
 
-- import 코드를 Default Named 방식으로 수정하였다.
+- import 코드를 Default Export 방식으로 수정하였다.
 
 - 수정된 import, export 코드는 각각 다음과 같다.
 
