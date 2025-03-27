@@ -36,7 +36,7 @@ export default HeaderTitle;
 
 라고 말하고 있는 것이라 한다.
 
-즉, 이 에러는 내가 import하는 방식과 export하는 방식이 불일치할 때 생기는 에러이다.
+즉, 이 에러는 내가 import하는 방식과 export하는 방식이 불일치해서 생기는 에러이다.
 
 ---
 
