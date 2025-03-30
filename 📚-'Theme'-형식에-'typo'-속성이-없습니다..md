@@ -2,7 +2,7 @@
 
 ### **🤔 고민 상황**
 
--  CSS emotion의 theme을 사용하여 다크 모드를 구현하는 중인데, 'Theme' 형식에 'typo' 속성이 없습니다.ts(2339)라는 에러가 난다.
+-  CSS emotion의 theme을 사용하여 다크 모드를 구현하는 중인데, `'Theme' 형식에 'typo' 속성이 없습니다.ts(2339)` 라는 에러가 난다.
 
 ```ts
 // Header.tsx
