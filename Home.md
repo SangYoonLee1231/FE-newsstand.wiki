@@ -8,3 +8,4 @@
 * [📚 ES 모듈의 export import 방식 ‐ Named Export vs Default Export](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-ES-%EB%AA%A8%EB%93%88%EC%9D%98-export-import-%EB%B0%A9%EC%8B%9D-%E2%80%90-Named-Export-vs-Default-Export)
 * [📚 'Theme' 형식에 'typo' 속성이 없습니다.](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-'Theme'-%ED%98%95%EC%8B%9D%EC%97%90-'typo'-%EC%86%8D%EC%84%B1%EC%9D%B4-%EC%97%86%EC%8A%B5%EB%8B%88%EB%8B%A4.)
 * [📚 React 무한 렌더링 및 인덱스 접근 에러 해결](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-React-%EB%AC%B4%ED%95%9C-%EB%A0%8C%EB%8D%94%EB%A7%81-%EB%B0%8F-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%A0%91%EA%B7%BC-%EC%97%90%EB%9F%AC-%ED%95%B4%EA%B2%B0)
+* [📚 React 상태 업데이트 시 비동기 문제](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-React-%EC%83%81%ED%83%9C-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EC%8B%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%AC%B8%EC%A0%9C)
