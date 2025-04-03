@@ -128,5 +128,3 @@ if (!news || news.length === 0 || currIndex >= news.length) {
 }
 ```
 
-필자는 3️⃣번 방식으로 문제를 해결했습니다.
-
