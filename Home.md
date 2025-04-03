@@ -6,3 +6,4 @@
 
 * [📚 Vite React Router로 개발된 SPA 환경에서 라우팅 문제 해결하기](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-Vite---React-Router%EB%A1%9C-%EA%B0%9C%EB%B0%9C%EB%90%9C-SPA-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-%EB%9D%BC%EC%9A%B0%ED%8C%85-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0%ED%95%98%EA%B8%B0)
 * [📚 ES 모듈의 export import 방식 ‐ Named Export vs Default Export](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-ES-%EB%AA%A8%EB%93%88%EC%9D%98-export-import-%EB%B0%A9%EC%8B%9D-%E2%80%90-Named-Export-vs-Default-Export)
+* [📚 React 무한 렌더링 및 인덱스 접근 에러 해결](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9A-React-%EB%AC%B4%ED%95%9C-%EB%A0%8C%EB%8D%94%EB%A7%81-%EB%B0%8F-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%A0%91%EA%B7%BC-%EC%97%90%EB%9F%AC-%ED%95%B4%EA%B2%B0)
