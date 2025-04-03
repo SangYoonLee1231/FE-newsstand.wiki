@@ -104,14 +104,18 @@ const updateIndex = () => {
 };
 ```
 
-#### 3️⃣ news 변경 시 인덱스 초기화 (배열 길이 변화 대응)
+#### 3️⃣ useState의 초깃값을 빈 배열로 주지 않기
 
-배열이 변경되었을 때 인덱스를 다시 초기화하여 인덱스가 배열 길이를 초과하지 않도록 합니다.
+빈 배열인 경우가 존재해서 NaN이 발생하게 되므로, 애초에 초기에 useState으로 변수 선언 시 데이터를 미리 넣어줍니다.
 
 ```tsx
-useEffect(() => {
-  setCurrIndex(0); // news가 바뀌면 인덱스 초기화
-}, [news]);
+const [leftNews, setLeftNews] = useState<NewsItem[]>([
+  // ...
+])
+
+const [rightNews, setRightNews] = useState<NewsItem[]>([
+  // ...
+])
 ```
 
 #### 4️⃣ 렌더링 시 안전 체크 (undefined 접근 방지)
