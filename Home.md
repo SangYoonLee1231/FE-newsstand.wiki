@@ -2,6 +2,8 @@
 
 ### [📝 요구 사항 분석 및 할 일 정리](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%93%9D-%EC%9A%94%EA%B5%AC-%EC%82%AC%ED%95%AD-%EB%B6%84%EC%84%9D-%EB%B0%8F-%ED%95%A0-%EC%9D%BC-%EC%A0%95%EB%A6%AC)
 
+<br/>
+
 ### [🖋️ 학습 일지 (고민과 해결)](https://github.com/SangYoonLee1231/FE-newsstand/wiki/%F0%9F%96%8B%EF%B8%8F-%ED%95%99%EC%8A%B5-%EC%9D%BC%EC%A7%80-(%EA%B3%A0%EB%AF%BC%EA%B3%BC-%EA%B0%84%EB%8B%A8%ED%95%9C-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0))
 
 ### ⚠️ ERROR Note
